@@ -1,0 +1,24 @@
+const controls = [...document.querySelectorAll("input")];
+const results = document.querySelector("dl");
+const preview = document.querySelector("#preview");
+function update() {
+  const [width, height, x, y] = controls.map((input) =>
+    input.type === "color" ? input.value : input.valueAsNumber,
+  );
+  const scale = Math.min(width / x, height / y);
+  const w = Math.max(1, Math.round(scale * x));
+  const h = Math.max(1, Math.round(scale * y));
+  const left = Math.floor((width - w) / 2);
+  const top = Math.floor((height - h) / 2);
+  results.replaceChildren();
+  function row(label, value) {
+    const term = document.createElement("dt");
+    const definition = document.createElement("dd");
+    term.textContent = label;
+    definition.textContent = value;
+    results.append(term, definition);
+  }
+  row("Crop size", w + " × " + h + " px");
+}
+
+update();
