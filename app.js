@@ -19,6 +19,7 @@ function update() {
     results.append(term, definition);
   }
   row("Crop size", w + " × " + h + " px");
+  row("Left inset", left + " px");
 }
 
 update();
