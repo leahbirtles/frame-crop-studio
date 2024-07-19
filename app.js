@@ -21,6 +21,7 @@ function update() {
   row("Crop size", w + " × " + h + " px");
   row("Left inset", left + " px");
   row("Top inset", top + " px");
+  row("Right inset", width - w - left + " px");
 }
 
 update();
