@@ -22,6 +22,7 @@ function update() {
   row("Left inset", left + " px");
   row("Top inset", top + " px");
   row("Right inset", width - w - left + " px");
+  row("Bottom inset", height - h - top + " px");
 }
 
 update();
