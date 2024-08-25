@@ -23,6 +23,7 @@ function update() {
   row("Top inset", top + " px");
   row("Right inset", width - w - left + " px");
   row("Bottom inset", height - h - top + " px");
+  row("Area retained", ((100 * w * h) / (width * height)).toFixed(1) + "%");
 }
 
 update();
