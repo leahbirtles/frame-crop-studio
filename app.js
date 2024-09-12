@@ -25,5 +25,6 @@ function update() {
   row("Bottom inset", height - h - top + " px");
   row("Area retained", ((100 * w * h) / (width * height)).toFixed(1) + "%");
 }
+for (const input of controls) input.addEventListener("input", update);
 
 update();
