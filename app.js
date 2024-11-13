@@ -30,6 +30,8 @@ function update() {
   row("Right inset", width - w - left + " px");
   row("Bottom inset", height - h - top + " px");
   row("Area retained", ((100 * w * h) / (width * height)).toFixed(1) + "%");
+
+  preview.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><rect width="100%" height="100%" fill="#29433a"/><rect x="${left}" y="${top}" width="${w}" height="${h}" fill="#93efbc"/></svg>`;
 }
 for (const input of controls) input.addEventListener("input", update);
 
