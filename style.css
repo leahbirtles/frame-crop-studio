@@ -1,0 +1,14 @@
+svg {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+#preview {
+  background: repeating-linear-gradient(
+    45deg,
+    #eee,
+    #eee 6px,
+    #fff 6px,
+    #fff 12px
+  );
+}
