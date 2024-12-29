@@ -34,5 +34,13 @@ function update() {
   preview.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><rect width="100%" height="100%" fill="#29433a"/><rect x="${left}" y="${top}" width="${w}" height="${h}" fill="#93efbc"/></svg>`;
 }
 for (const input of controls) input.addEventListener("input", update);
+function apply(values) {
+  controls.forEach((input, index) => (input.value = values[index]));
+  update();
+}
+document.querySelector(".buttons").addEventListener("click", (event) => {
+  const values = event.target.dataset.values;
+  if (values) apply(values.split(","));
+});
 
 update();
