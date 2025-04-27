@@ -12,3 +12,10 @@ svg {
     #fff 12px
   );
 }
+body {
+  --accent: #116250;
+  background: #e1f2e9;
+  color: #242324;
+  font: 1rem/1.5 system-ui;
+  margin: 0;
+}
