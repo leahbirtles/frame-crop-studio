@@ -15,6 +15,11 @@ try {
   for (const [index, value] of [200, 100, 1, 1].entries())
     await inputs.nth(index).fill(String(value));
   assert.ok((await rows.innerText()).includes("100 × 100 px"));
+  await page.getByRole("button", { name: "Square", exact: true }).click();
+  assert.deepEqual(
+    await inputs.evaluateAll((nodes) => nodes.map((node) => node.value)),
+    ["3000", "2000", "1", "1"],
+  );
 } finally {
   await browser.close();
 }
