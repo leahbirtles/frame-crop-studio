@@ -25,6 +25,11 @@ try {
     await inputs.evaluateAll((nodes) => nodes.map((node) => node.value)),
     ["4000", "3000", "4", "5"],
   );
+  await page.getByRole("button", { name: "Cinema", exact: true }).click();
+  assert.deepEqual(
+    await inputs.evaluateAll((nodes) => nodes.map((node) => node.value)),
+    ["6000", "4000", "21", "9"],
+  );
 } finally {
   await browser.close();
 }
