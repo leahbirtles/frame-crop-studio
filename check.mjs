@@ -35,6 +35,8 @@ try {
     await inputs.evaluateAll((nodes) => nodes.map((node) => node.value)),
     ["3024", "4032", "9", "16"],
   );
+  await page.locator("#reset").click();
+  assert.ok((await rows.innerText()).includes("4000 × 2250 px"));
 } finally {
   await browser.close();
 }
